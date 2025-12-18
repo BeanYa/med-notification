@@ -1,0 +1,287 @@
+.dashboard {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Loading Container */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 16px;
+  color: #666;
+}
+
+.loading-container .loading-spinner {
+  width: 40px;
+  height: 40px;
+  border-width: 3px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.refresh-btn {
+  padding: 10px 20px;
+  background: #4a90d9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: #3a7bc8;
+  transform: translateY(-1px);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.refresh-btn.refreshing {
+  background: #6ba3e0;
+}
+
+.refresh-btn .loading-spinner {
+  width: 16px;
+  height: 16px;
+}
+
+.dashboard-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 8px;
+  background: #f5f5f5;
+  border-radius: 12px;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #666;
+}
+
+.nav-btn:hover {
+  background: #eee;
+}
+
+.nav-btn.active {
+  background: white;
+  color: #333;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-main {
+  min-height: 400px;
+}
+
+.meal-cards {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .meal-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.add-btn {
+  width: 100%;
+  padding: 16px;
+  background: #4a90d9;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.2s;
+}
+
+.add-btn:hover {
+  background: #3a7bc8;
+}
+
+.no-data,
+.coming-soon {
+  text-align: center;
+  color: #999;
+  padding: 40px;
+  font-size: 1.1rem;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.empty-title {
+  font-size: 1.3rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.empty-hint {
+  color: #999;
+  font-size: 0.95rem;
+}
+
+.medications-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.medication-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.med-info h4 {
+  margin: 0 0 4px;
+  color: #333;
+}
+
+.med-info p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.delete-btn {
+  padding: 8px 16px;
+  background: #ff5252;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  background: #ff1744;
+  transform: translateY(-1px);
+}
+
+/* Responsive Improvements */
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 12px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .refresh-btn {
+    width: 100%;
+  }
+
+  .dashboard-nav {
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .nav-btn {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
+
+  .add-btn {
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  .medication-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .delete-btn {
+    width: 100%;
+    padding: 10px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .meal-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet and Desktop */
+@media (min-width: 769px) {
+  .dashboard {
+    padding: 24px;
+  }
+
+  .medication-card {
+    padding: 20px;
+  }
+
+  .stats-summary {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

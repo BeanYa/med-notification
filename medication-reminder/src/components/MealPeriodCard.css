@@ -1,0 +1,137 @@
+.meal-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.meal-card-title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  color: #333;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #eee;
+}
+
+.meal-card-breakfast .meal-card-title {
+  border-bottom-color: #ffd700;
+}
+
+.meal-card-lunch .meal-card-title {
+  border-bottom-color: #ff8c00;
+}
+
+.meal-card-dinner .meal-card-title {
+  border-bottom-color: #6b5b95;
+}
+
+.no-medications {
+  color: #999;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+.medication-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.medication-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  transform-origin: center;
+}
+
+.medication-item:last-child {
+  margin-bottom: 0;
+}
+
+.medication-item:hover {
+  background: #f0f0f0;
+  transform: translateX(4px);
+}
+
+.medication-item:active {
+  transform: scale(0.98);
+}
+
+.medication-item.completed {
+  background: #e8f5e9;
+}
+
+.medication-item.completed .medication-name {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Animation for status change */
+.medication-item.just-toggled {
+  animation: statusPulse 0.4s ease;
+}
+
+@keyframes statusPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); background: #fff9c4; }
+  100% { transform: scale(1); }
+}
+
+.medication-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.medication-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.medication-dosage {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.medication-status {
+  font-size: 0.9rem;
+  padding: 4px 12px;
+  border-radius: 16px;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.medication-item:not(.completed) .medication-status {
+  color: #f57c00;
+  background: #fff3e0;
+}
+
+.medication-item.completed .medication-status {
+  color: #388e3c;
+  background: #c8e6c9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .meal-card {
+    padding: 12px;
+  }
+
+  .medication-item {
+    padding: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .medication-status {
+    align-self: flex-end;
+  }
+}

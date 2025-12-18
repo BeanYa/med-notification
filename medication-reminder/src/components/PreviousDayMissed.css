@@ -1,0 +1,107 @@
+.previous-day-missed {
+  background: #fff8e1;
+  border: 1px solid #ffcc80;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.missed-title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  color: #e65100;
+}
+
+.missed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.missed-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.missed-item:last-child {
+  margin-bottom: 0;
+}
+
+.missed-item:hover {
+  background: #fff3e0;
+}
+
+.missed-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.missed-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.missed-details {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.mark-taken-btn {
+  padding: 6px 16px;
+  background: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.mark-taken-btn:hover {
+  background: #f57c00;
+  transform: translateY(-1px);
+}
+
+.mark-taken-btn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .previous-day-missed {
+    padding: 12px;
+  }
+
+  .missed-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .mark-taken-btn {
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+  }
+}
