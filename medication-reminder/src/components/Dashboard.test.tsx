@@ -178,7 +178,7 @@ describe('Property 5: 药物时段分类显示', () => {
           const dosageService = new DosageService()
 
           // 添加所有药品
-          const medications = medicationInputs.map(input => medService.addMedication(input))
+          medicationInputs.forEach(input => medService.addMedication(input))
           
           // 重新加载服务
           dosageService.reload()
