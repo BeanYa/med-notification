@@ -96,7 +96,7 @@ describe('Property 4: 未服用药物条件显示', () => {
           const yesterday = getYesterday()
 
           // 添加药品（今天创建的）
-          const medications = medicationInputs.map(input => medService.addMedication(input))
+          const addedMedications = medicationInputs.map(input => medService.addMedication(input))
           
           // 重新加载服务
           dosageService.reload()
@@ -105,7 +105,7 @@ describe('Property 4: 未服用药物条件显示', () => {
           // 注意：由于药品是今天创建的，getYesterdayUncompletedDosages不会返回这些记录
           // 但我们可以手动创建记录来测试记录状态过滤逻辑
           let statusIndex = 0
-          medications.forEach(med => {
+          addedMedications.forEach(med => {
             med.periods.forEach(period => {
               const record = dosageService.getDosageRecord(med.id, yesterday, period)
               const shouldComplete = completionStatuses[statusIndex % completionStatuses.length]

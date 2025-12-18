@@ -273,15 +273,6 @@ describe('Property 11: 7天数据窗口维护', () => {
     return `${year}-${month}-${day}`
   }
 
-  // 生成服药记录的arbitrary
-  const dosageRecordArb = (daysAgo: number) => fc.record({
-    id: fc.uuid(),
-    medicationId: fc.uuid(),
-    date: fc.constant(generateDateString(daysAgo)),
-    period: fc.constantFrom(DosagePeriod.BREAKFAST, DosagePeriod.LUNCH, DosagePeriod.DINNER),
-    completed: fc.boolean()
-  })
-
   it('7天内的记录应该被保留', () => {
     fc.assert(
       fc.property(

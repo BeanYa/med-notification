@@ -202,7 +202,8 @@ describe('Property 13: 数据损坏处理', () => {
           let error: Error | null = null
           try {
             const medService = new MedicationService()
-            const dosageService = new DosageService()
+            // 初始化DosageService以确保不会抛出错误
+            new DosageService()
             
             // 服务应该能正常工作
             expect(medService.getAllMedications()).toEqual([])

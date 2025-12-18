@@ -1,4 +1,4 @@
-import { DosageUnit, TakingMethod, DosagePeriod } from '../types'
+import { DosageUnit, DosagePeriod } from '../types'
 import { DosageWithMedication } from '../services/dosageService'
 import './PreviousDayMissed.css'
 

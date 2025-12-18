@@ -1,6 +1,6 @@
-import { DailyStats, DosagePeriod } from '../types'
+import { DailyStats } from '../types'
 import { DosageRecordRepository, MedicationRepository } from '../repositories/storage'
-import { formatDate, getDaysAgo } from '../utils/date'
+import { getDaysAgo } from '../utils/date'
 
 export interface OverallStats {
   totalDays: number

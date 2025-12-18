@@ -162,7 +162,7 @@ describe('集成测试', () => {
       const medService = new MedicationService()
       
       // 添加每日1次药品
-      const med1 = medService.addMedication({
+      medService.addMedication({
         name: '降压药',
         dosage: 5,
         unit: DosageUnit.MILLIGRAM,
@@ -172,7 +172,7 @@ describe('集成测试', () => {
       })
 
       // 添加每日2次药品
-      const med2 = medService.addMedication({
+      medService.addMedication({
         name: '消炎药',
         dosage: 250,
         unit: DosageUnit.MILLIGRAM,
@@ -182,7 +182,7 @@ describe('集成测试', () => {
       })
 
       // 添加每日3次药品（自动选择所有时段）
-      const med3 = medService.addMedication({
+      medService.addMedication({
         name: '维生素',
         dosage: 1,
         unit: DosageUnit.TABLET,
